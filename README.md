@@ -11,3 +11,12 @@ This plugin adds a new challenge type that grants additional points to first N p
 Clone this repo to `CTFd/plugins/CTFd_first_blood` in your CTFd installation directory and restart it. You should see the first blood challenge type in new challenge screen.
 
 Tested with CTFd 3.8.9 and its core theme. It needs CTFd 3.6 or newer.
+
+## Credits
+
+- [krzys-h](https://github.com/krzys-h) wrote this plugin: [krzys-h/CTFd_first_blood](https://github.com/krzys-h/CTFd_first_blood).
+- [Feals-404](https://github.com/Feals-404) maintained [the fork](https://github.com/Feals-404/CTFd_first_blood) this one is based on, which brought the fix for deleting challenges and solves.
+- [michaelsantosti](https://github.com/michaelsantosti) first published that fix, in [krzys-h/CTFd_first_blood#3](https://github.com/krzys-h/CTFd_first_blood/pull/3).
+- [RF Hackers Sanctuary](https://github.com/rfhs) maintains this fork.
+
+The original has no license yet; we have [asked for one](https://github.com/krzys-h/CTFd_first_blood/issues/4).
