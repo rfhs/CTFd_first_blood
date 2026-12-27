@@ -8,6 +8,7 @@ from sqlalchemy.orm.attributes import get_history
 from CTFd.models import Challenges, Solves, Awards, Users, Teams, db
 from CTFd.plugins import register_plugin_assets_directory
 from CTFd.plugins.challenges import CHALLENGE_CLASSES, BaseChallenge
+from CTFd.plugins.migrations import upgrade
 from CTFd.utils.modes import get_model
 from CTFd.utils.humanize.numbers import ordinalize
 from CTFd.utils.plugins import register_stylesheet, register_admin_stylesheet
@@ -33,7 +34,7 @@ class FirstBloodChallenge(Challenges):
                     break
                 first_blood_bonus.append(int(kwargs[attr]) if kwargs[attr] != '' else None)
                 del kwargs[attr]
-            while first_blood_bonus[-1] is None:
+            while first_blood_bonus and first_blood_bonus[-1] is None:
                 first_blood_bonus.pop()
             kwargs['first_blood_bonus'] = first_blood_bonus
     
@@ -110,7 +111,7 @@ class FirstBloodValueChallenge(BaseChallenge):
                 if attr not in data:
                     break
                 first_blood_bonus.append(int(data[attr]) if data[attr] != '' else None)
-            while first_blood_bonus[-1] is None:
+            while first_blood_bonus and first_blood_bonus[-1] is None:
                 first_blood_bonus.pop()
             setattr(challenge, 'first_blood_bonus', first_blood_bonus)
 
@@ -148,7 +149,8 @@ class FirstBloodValueChallenge(BaseChallenge):
     
     @classmethod
     def _gen_award_data(cls, challenge, solve, solve_num):
-        award_points = challenge.first_blood_bonus[solve_num - 1] if (solve_num - 1) < len(challenge.first_blood_bonus) else None
+        bonuses = challenge.first_blood_bonus or []
+        award_points = bonuses[solve_num - 1] if solve_num <= len(bonuses) else None
         if award_points is None:
             return None
 
@@ -248,8 +250,6 @@ def after_bulk_delete(delete_context):
 @event.listens_for(Session, "before_flush")
 def before_flush(session, flush_context, instances):
     Model = get_model()
-    print(f"Model: {Model}, type: {type(Model)}")  # Debugging line
-
     for instance in session.deleted:
         if isinstance(instance, Solves):
             # A solve has been deleted - delete any awards associated with this solve
@@ -278,7 +278,7 @@ def before_flush(session, flush_context, instances):
 
     for instance in session.dirty:
         if session.is_modified(instance):
-            if isinstance(instance, Model):
+            if Model and isinstance(instance, Model):
                 if get_history(instance, "hidden").has_changes() or get_history(instance, "banned").has_changes():
                     # The user/team hidden state has changed - update awards on all challenges this user has solved
                     for solve in Solves.query.join(Challenges, Solves.challenge_id == Challenges.id).filter(Solves.account_id == instance.id, Challenges.type == "firstblood"):
@@ -295,7 +295,7 @@ def after_flush_postexec(session, flush_context):
         del session.requires_award_recalculation
 
 def load(app):
-    app.db.create_all()
+    upgrade(plugin_name="CTFd_first_blood")
     app.jinja_env.filters.update(ordinalize=ordinalize)
     CHALLENGE_CLASSES["firstblood"] = FirstBloodValueChallenge
     register_plugin_assets_directory(
