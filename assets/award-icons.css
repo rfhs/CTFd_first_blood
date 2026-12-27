@@ -1,5 +1,11 @@
 /* Additional award icons for first blood awards */
 
+:root {
+  --first-blood-1st: #f9ad0e;
+  --first-blood-2nd: #9aa5ad;
+  --first-blood-3rd: #df7e08;
+}
+
 .award-medal:before,
 .award-medal-1st:before,
 .award-medal-2nd:before,
@@ -8,13 +14,32 @@
 }
 
 .award-medal-1st:before {
-  color: #f9ad0e;
+  color: var(--first-blood-1st);
 }
 
 .award-medal-2nd:before {
-  color: #d1d7da;
+  color: var(--first-blood-2nd);
 }
 
 .award-medal-3rd:before {
-  color: #df7e08;
+  color: var(--first-blood-3rd);
+}
+
+/* The Solves tab. view.html sets the variables for places with a bonus; in
+   other rows they are undefined, which leaves these without content. */
+
+#challenge-solves-names td:first-child::before {
+  content: var(--first-blood-medal);
+  color: var(--first-blood-color);
+  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free";
+  font-weight: 900;
+  margin-right: 0.5em;
+}
+
+#challenge-solves-names td:first-child::after {
+  content: var(--first-blood-bonus);
+  display: inline-block;
+  white-space: nowrap;
+  font-weight: bold;
+  margin-left: 0.75em;
 }

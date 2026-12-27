@@ -10,5 +10,18 @@
         {% endif %}
     {% endfor %}
     </ul>
+    {# Marks the rows of the Solves tab; award-icons.css has the look #}
+    <style>
+    {% for points in challenge.first_blood_bonus %}
+        {% if points is not none %}
+        {% set place = loop.index|ordinalize %}
+        #challenge-solves-names tr:nth-of-type({{ loop.index }}) td:first-child {
+            --first-blood-medal: "\f5a2";
+            --first-blood-color: var(--first-blood-{{ place }}, currentColor);
+            --first-blood-bonus: "{{ place }} {{ '%+d'|format(points) }}";
+        }
+        {% endif %}
+    {% endfor %}
+    </style>
     {% endif %}
 {% endblock %}
