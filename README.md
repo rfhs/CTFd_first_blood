@@ -19,4 +19,6 @@ Tested with CTFd 3.8.9 and its core theme. It needs CTFd 3.6 or newer.
 - [michaelsantosti](https://github.com/michaelsantosti) first published that fix, in [krzys-h/CTFd_first_blood#3](https://github.com/krzys-h/CTFd_first_blood/pull/3).
 - [RF Hackers Sanctuary](https://github.com/rfhs) maintains this fork.
 
-The original has no license yet; we have [asked for one](https://github.com/krzys-h/CTFd_first_blood/issues/4).
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE). krzys-h [put the original under it](https://github.com/krzys-h/CTFd_first_blood/issues/4), and this fork uses the same license. The fork changes files of the original; its git history says which, when and by whom.
